@@ -19,7 +19,7 @@
   font-family: var(--font-family-accent);
   font-size: var(--font-size-accent);
   opacity: 0.5;
-  text-shadow: 
+  text-shadow:
     0 1px 0 var(--color-white),
     0 -1px 0 var(--color-white),
     1px 0 0 var(--color-white),
@@ -52,4 +52,20 @@
 .card__buttons {
   display: flex;
   gap: var(--gap-card-buttons);
+}
+
+.card:nth-of-type(1) .card__image { filter: none; }
+.card:nth-of-type(2) .card__image { filter: sepia(0.35); }
+.card:nth-of-type(3) .card__image { filter: hue-rotate(25deg); }
+.card:nth-of-type(4) .card__image { filter: saturate(1.35); }
+.card:nth-of-type(5) .card__image { filter: contrast(1.1); }
+.card:nth-of-type(6) .card__image { filter: brightness(0.9); }
+.card:nth-of-type(7) .card__image { filter: grayscale(0.2); }
+
+@supports (-webkit-text-stroke: 1px var(--color-white)) or (text-stroke: 1px var(--color-white)) {
+  .card__image-label {
+    -webkit-text-stroke: 1px var(--color-white);
+    text-stroke: 1px var(--color-white);
+    text-shadow: none;
+  }
 }
